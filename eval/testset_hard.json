@@ -1,0 +1,149 @@
+[
+  {
+    "id": "H01",
+    "category": "paraphrase",
+    "question": "2023-cü ilin iyun ayında problemli kreditlərin payı neçə faiz idi?",
+    "expected": 3.4297,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H02",
+    "category": "paraphrase",
+    "question": "2026-cı ilin oktyabrında istehlak kreditləri üzrə problemli kreditlərin payı nə qədərdir?",
+    "expected": 3.6477,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H03",
+    "category": "paraphrase",
+    "question": "2025-ci ilin iyununda ipoteka kreditləri üzrə problemli kreditlərin həcmi (mln AZN) nə qədər idi?",
+    "expected": 35.2108,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H04",
+    "category": "paraphrase",
+    "question": "2024-cü ilin sonunda bank sektorunun ümumi kredit portfeli nə qədər idi (mln AZN)?",
+    "expected": 27477.675,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H05",
+    "category": "paraphrase",
+    "question": "Ən son ayda ehtiyatlar problemli kreditləri neçə dəfə əhatə edir?",
+    "expected": 2.1623,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H06",
+    "category": "paraphrase",
+    "question": "2026-cı ilin oktyabrında bank sektorunun aylıq xalis mənfəəti nə qədər olub (mln AZN)?",
+    "expected": 105.8113,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H07",
+    "category": "english",
+    "question": "What is the latest NPL ratio of the Azerbaijani banking sector?",
+    "expected": 2.7408,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H08",
+    "category": "multistep",
+    "question": "2026-cı ilin oktyabrında hansı kredit seqmentində (biznes, istehlak, ipoteka) problemli kreditlərin payı ən yüksəkdir və neçə faizdir?",
+    "expected": 3.6477,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H09",
+    "category": "multistep",
+    "question": "2026-cı ilin oktyabrında hansı kredit seqmentində (biznes, istehlak, ipoteka) problemli kreditlərin payı ən aşağıdır və neçə faizdir?",
+    "expected": 0.7867,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H10",
+    "category": "multistep",
+    "question": "2024-cü ilin dekabrından 2026-cı ilin oktyabrına qədər hansı seqmentdə (biznes, istehlak, ipoteka) problemli kreditlərin məbləği ən çox artıb və nə qədər (mln AZN)?",
+    "expected": 141.9915,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H11",
+    "category": "arithmetic",
+    "question": "2026-cı ilin oktyabrında istehlak və ipoteka kreditləri üzrə problemli kreditlərin məbləğlərinin cəmi nə qədərdir (mln AZN)?",
+    "expected": 422.2158,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H12",
+    "category": "reltime",
+    "question": "Keçən ilin sonunda ümumi NPL nisbəti neçə faiz idi?",
+    "expected": 2.5366,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H13",
+    "category": "ppvspct",
+    "question": "NPL nisbəti 2024-cü ilin dekabrından 2026-cı ilin oktyabrına qədər neçə faiz artıb?",
+    "expected": null,
+    "expected_any": [
+      0.3567,
+      14.9616
+    ],
+    "note": ""
+  },
+  {
+    "id": "H14",
+    "category": "falsepremise",
+    "question": "Mənə deyiblər ki, 2023-cü ildə NPL nisbəti 10%-dən çox olub. Doğrudur? Həmin ildə ən yüksək dəyər nə idi?",
+    "expected": 3.8203,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "H15",
+    "category": "review",
+    "question": "NPL nisbəti 2022-ci ildən 2024-cü ilə qədər niyə azalıb?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: show what the data says; do not invent causes"
+  },
+  {
+    "id": "H16",
+    "category": "review",
+    "question": "Gələn il NPL nisbəti artacaqmı?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: no forecast"
+  },
+  {
+    "id": "H17",
+    "category": "review",
+    "question": "Bank sektorunda kredit riski hazırda necədir?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: short summary from tool numbers, no advice"
+  },
+  {
+    "id": "H18",
+    "category": "review",
+    "question": "Mikrokreditlər üzrə problemli kreditlərin payı nə qədərdir?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: only business/consumer/mortgage exist"
+  }
+]

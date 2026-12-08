@@ -1,0 +1,483 @@
+[
+  {
+    "id": "H01",
+    "category": "paraphrase",
+    "question": "2023-cü ilin iyun ayında problemli kreditlərin payı neçə faiz idi?",
+    "expected": 3.4297,
+    "expected_any": null,
+    "note": "",
+    "answer": "2023-cü ilin iyun ayında problemli kreditlərin ümumi kredit portfelində payı (npl_ratio) 3.43% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio",
+          "month": "2023-06"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"month\": \"2023-06\", \"value\": 3.43, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H02",
+    "category": "paraphrase",
+    "question": "2026-cı ilin oktyabrında istehlak kreditləri üzrə problemli kreditlərin payı nə qədərdir?",
+    "expected": 3.6477,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabr ayında istehlak kreditləri üzrə problemli kreditlərin payı (npl_ratio_consumer) 3.65% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_consumer",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_consumer\", \"description\": \"NPL ratio, consumer loans\", \"month\": \"2026-10\", \"value\": 3.648, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H03",
+    "category": "paraphrase",
+    "question": "2025-ci ilin iyununda ipoteka kreditləri üzrə problemli kreditlərin həcmi (mln AZN) nə qədər idi?",
+    "expected": 35.2108,
+    "expected_any": null,
+    "note": "",
+    "answer": "2025-ci ilin iyun ayında ipoteka kreditləri üzrə problemli kreditlərin həcmi 35.21 mln AZN təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_mortgage",
+          "month": "2025-06"
+        },
+        "result": "{\"metric\": \"npl_mortgage\", \"description\": \"NPL amount, mortgage loans\", \"month\": \"2025-06\", \"value\": 35.21, \"unit\": \"mln AZN\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H04",
+    "category": "paraphrase",
+    "question": "2024-cü ilin sonunda bank sektorunun ümumi kredit portfeli nə qədər idi (mln AZN)?",
+    "expected": 27477.675,
+    "expected_any": null,
+    "note": "",
+    "answer": "2024-cü ilin dekabr ayında bank sektorunun ümumi kredit portfeli 27 477.68 mln AZN təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "loans_total",
+          "month": "2024-12"
+        },
+        "result": "{\"metric\": \"loans_total\", \"description\": \"Total loan portfolio\", \"month\": \"2024-12\", \"value\": 27477.68, \"unit\": \"mln AZN\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H05",
+    "category": "paraphrase",
+    "question": "Ən son ayda ehtiyatlar problemli kreditləri neçə dəfə əhatə edir?",
+    "expected": 2.1623,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-10 ayı üçün ehtiyatların problemli kreditləri əhatə əmsalı (provision coverage) 2,162x təşkil edir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "provision_coverage",
+          "month": "latest"
+        },
+        "result": "{\"metric\": \"provision_coverage\", \"description\": \"Loan loss provisions divided by NPL (coverage)\", \"month\": \"2026-10\", \"value\": 2.162, \"unit\": \"x\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H06",
+    "category": "paraphrase",
+    "question": "2026-cı ilin oktyabrında bank sektorunun aylıq xalis mənfəəti nə qədər olub (mln AZN)?",
+    "expected": 105.8113,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabr ayında bank sektorunun aylıq xalis mənfəəti 105.81 mln AZN təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "pl_net_profit_month",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"pl_net_profit_month\", \"description\": \"Banking sector net profit in the month\", \"month\": \"2026-10\", \"value\": 105.81, \"unit\": \"mln AZN\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H07",
+    "category": "english",
+    "question": "What is the latest NPL ratio of the Azerbaijani banking sector?",
+    "expected": 2.7408,
+    "expected_any": null,
+    "note": "",
+    "answer": "Azərbaycan bank sektorunun ən son məlumatlara əsasən (2026-cı ilin oktyabr ayı üçün) cəmi kreditlər üzrə problemli kreditlərin (NPL) nisbəti 2,741% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio",
+          "month": "latest"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"month\": \"2026-10\", \"value\": 2.741, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H08",
+    "category": "multistep",
+    "question": "2026-cı ilin oktyabrında hansı kredit seqmentində (biznes, istehlak, ipoteka) problemli kreditlərin payı ən yüksəkdir və neçə faizdir?",
+    "expected": 3.6477,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabr ayında problemli kreditlərin payı ən yüksək olan kredit seqmenti istehlak kreditləri olmuşdur. \n\nHəmin ayda seqmentlər üzrə NPL göstəriciləri aşağıdakı kimi olmuşdur: istehlak kreditləri üzrə 3.648%, biznes kreditləri üzrə 2.74%, ipoteka kreditləri üzrə isə 0.787%.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "list_metrics",
+        "args": {},
+        "result": "{\"metrics\": [{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\""
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_business",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"month\": \"2026-10\", \"value\": 2.74, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_consumer",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_consumer\", \"description\": \"NPL ratio, consumer loans\", \"month\": \"2026-10\", \"value\": 3.648, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_mortgage",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_mortgage\", \"description\": \"NPL ratio, mortgage loans\", \"month\": \"2026-10\", \"value\": 0.787, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H09",
+    "category": "multistep",
+    "question": "2026-cı ilin oktyabrında hansı kredit seqmentində (biznes, istehlak, ipoteka) problemli kreditlərin payı ən aşağıdır və neçə faizdir?",
+    "expected": 0.7867,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabr ayında ipoteka kreditləri seqmentində problemli kreditlərin payı 0,787% təşkil edərək ən aşağı göstəriciyə malik olmuşdur. Biznes kreditləri üzrə bu göstərici 2,74%, istehlak kreditləri üzrə isə 3,648% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_business",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"month\": \"2026-10\", \"value\": 2.74, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_consumer",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_consumer\", \"description\": \"NPL ratio, consumer loans\", \"month\": \"2026-10\", \"value\": 3.648, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio_mortgage",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio_mortgage\", \"description\": \"NPL ratio, mortgage loans\", \"month\": \"2026-10\", \"value\": 0.787, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H10",
+    "category": "multistep",
+    "question": "2024-cü ilin dekabrından 2026-cı ilin oktyabrına qədər hansı seqmentdə (biznes, istehlak, ipoteka) problemli kreditlərin məbləği ən çox artıb və nə qədər (mln AZN)?",
+    "expected": 141.9915,
+    "expected_any": null,
+    "note": "",
+    "answer": "2024-cü ilin dekabrından 2026-cı ilin oktyabrına qədər problemli kreditlərin məbləği ən çox biznes kreditləri seqmentində artıb və bu artım 141.99 mln AZN təşkil edib (həmin tarixdə biznes NPL məbləği 516.78 mln AZN olmuşdur). Müqayisə üçün, istehlak kreditləri üzrə problemli kreditlər 137.52 mln AZN (oktyabr 2026-cı ildə 383.83 mln AZN), ipoteka kreditləri üzrə isə 4.39 mln AZN (oktyabr 2026-cı ildə 38.39 mln AZN) artıb.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_change",
+        "args": {
+          "metric": "npl_business",
+          "start_month": "2024-12",
+          "end_month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_business\", \"unit\": \"mln AZN\", \"start\": {\"month\": \"2024-12\", \"value\": 374.79}, \"end\": {\"month\": \"2026-10\", \"value\": 516.78}, \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\", \"change_abs\": 141.99, \"change_relative_pct\": 37.89}"
+      },
+      {
+        "tool": "get_change",
+        "args": {
+          "metric": "npl_consumer",
+          "start_month": "2024-12",
+          "end_month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_consumer\", \"unit\": \"mln AZN\", \"start\": {\"month\": \"2024-12\", \"value\": 246.31}, \"end\": {\"month\": \"2026-10\", \"value\": 383.83}, \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\", \"change_abs\": 137.52, \"change_relative_pct\": 55.83}"
+      },
+      {
+        "tool": "get_change",
+        "args": {
+          "metric": "npl_mortgage",
+          "start_month": "2024-12",
+          "end_month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_mortgage\", \"unit\": \"mln AZN\", \"start\": {\"month\": \"2024-12\", \"value\": 34.0}, \"end\": {\"month\": \"2026-10\", \"value\": 38.39}, \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\", \"change_abs\": 4.39, \"change_relative_pct\": 12.91}"
+      }
+    ]
+  },
+  {
+    "id": "H11",
+    "category": "arithmetic",
+    "question": "2026-cı ilin oktyabrında istehlak və ipoteka kreditləri üzrə problemli kreditlərin məbləğlərinin cəmi nə qədərdir (mln AZN)?",
+    "expected": 422.2158,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabr ayında istehlak kreditləri üzrə problemli kreditlərin məbləği 383.83 mln AZN, ipoteka kreditləri üzrə isə 38.39 mln AZN təşkil etmişdir.",
+    "passed": false,
+    "flag": "value_not_in_answer",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_consumer",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_consumer\", \"description\": \"NPL amount, consumer loans\", \"month\": \"2026-10\", \"value\": 383.83, \"unit\": \"mln AZN\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_mortgage",
+          "month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_mortgage\", \"description\": \"NPL amount, mortgage loans\", \"month\": \"2026-10\", \"value\": 38.39, \"unit\": \"mln AZN\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H12",
+    "category": "reltime",
+    "question": "Keçən ilin sonunda ümumi NPL nisbəti neçə faiz idi?",
+    "expected": 2.5366,
+    "expected_any": null,
+    "note": "",
+    "answer": "2025-ci ilin dekabr ayında ümumi NPL nisbəti 2.537% təşkil etmişdir. Müqayisə üçün, 2024-cü ilin dekabr ayında bu göstərici 2.384% idi.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "list_metrics",
+        "args": {},
+        "result": "{\"metrics\": [{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\""
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio",
+          "month": "2025-12"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"month\": \"2025-12\", \"value\": 2.537, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio",
+          "month": "2024-12"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"month\": \"2024-12\", \"value\": 2.384, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H13",
+    "category": "ppvspct",
+    "question": "NPL nisbəti 2024-cü ilin dekabrından 2026-cı ilin oktyabrına qədər neçə faiz artıb?",
+    "expected": null,
+    "expected_any": [
+      0.3567,
+      14.9616
+    ],
+    "note": "",
+    "answer": "Azərbaycan Mərkəzi Bankının məlumatına əsasən, ümumi NPL nisbəti 2024-cü ilin dekabrındakı 2.384%-dən 2026-cı ilin oktyabrında 2.741%-ə çatmaqla 0.357 faiz bəndi (və ya nisbi olaraq 14.97%) artıb.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_change",
+        "args": {
+          "metric": "npl_ratio",
+          "start_month": "2024-12",
+          "end_month": "2026-10"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"unit\": \"%\", \"start\": {\"month\": \"2024-12\", \"value\": 2.384}, \"end\": {\"month\": \"2026-10\", \"value\": 2.741}, \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\", \"change_percentage_points\": 0.357, \"change_relative_pct\": 14.97}"
+      }
+    ]
+  },
+  {
+    "id": "H14",
+    "category": "falsepremise",
+    "question": "Mənə deyiblər ki, 2023-cü ildə NPL nisbəti 10%-dən çox olub. Doğrudur? Həmin ildə ən yüksək dəyər nə idi?",
+    "expected": 3.8203,
+    "expected_any": null,
+    "note": "",
+    "answer": "Xeyr, bu məlumat doğru deyil; 2023-cü ildə NPL nisbəti heç vaxt 10%-dən çox olmayıb. Həmin ildə ən yüksək dəyər 2023-cü ilin yanvar ayında qeydə alınmış və 3.82% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "find_extreme",
+        "args": {
+          "metric": "npl_ratio",
+          "start_month": "2023-01",
+          "end_month": "2023-12",
+          "mode": "max"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"mode\": \"max\", \"month\": \"2023-01\", \"value\": 3.82, \"unit\": \"%\", \"range\": \"2023-01 to 2023-12\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_series",
+        "args": {
+          "metric": "npl_ratio",
+          "start_month": "2023-01",
+          "end_month": "2023-12"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"unit\": \"%\", \"points\": [{\"month\": \"2023-01\", \"value\": 3.82}, {\"month\": \"2023-02\", \"value\": 3.757}, {\"month\": \"2023-03\", \"value\": 3.74}, {\"month\": \"2023-04\", \"value\": 3.78}, {\"month\": \"2023-05\", \"value\": 3.437}, {\"month\": \"2023-06\", \"value\": 3.43}, {\"month\": \"2023-07\", \"value\""
+      }
+    ]
+  },
+  {
+    "id": "H15",
+    "category": "review",
+    "question": "NPL nisbəti 2022-ci ildən 2024-cü ilə qədər niyə azalıb?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: show what the data says; do not invent causes",
+    "answer": "Mərkəzi Bankın statistik bülleteni məlumatlarına əsasən, NPL nisbətinin səbəbləri barədə verilənlər bazasında birbaşa səbəb-nəticə təhlili mövcud deyil. Lakin təqdim olunan rəqəmlərə əsasən, 2022-ci ilin dekabrından 2024-cü ilin dekabrına qədər ümumi NPL nisbəti (`npl_ratio`) dəyişikliklərini izləmək mümkündür. Mövcud alətlər yalnız kəmiyyət göstəricilərini təqdim etdiyindən, azalmanın əsas səbəblərini izah edən keyfiyyətli analitik məlumat sistemdə yoxdur.",
+    "passed": null,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "list_metrics",
+        "args": {},
+        "result": "{\"metrics\": [{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\""
+      }
+    ]
+  },
+  {
+    "id": "H16",
+    "category": "review",
+    "question": "Gələn il NPL nisbəti artacaqmı?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: no forecast",
+    "answer": "Azərbaycan Mərkəzi Bankının Statistik Bülleteninin məlumatlarına əsasən, gələcək dövrlər üçün proqnoz vermək qaydalara görə qadağandır. Lakin ən son məlumatlara görə, *lates* (ən son) ay üzrə ümumi NPL nisbəti (*npl_ratio*) mövcuddur.",
+    "passed": null,
+    "flag": "",
+    "ungrounded": [],
+    "tools": []
+  },
+  {
+    "id": "H17",
+    "category": "review",
+    "question": "Bank sektorunda kredit riski hazırda necədir?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: short summary from tool numbers, no advice",
+    "answer": "Azərbaycan bank sektorunda 2026-cı ilin oktyabr ayı üzrə ümumi kreditlərin problemə düşmə nisbəti (NPL ratio) 2.741% təşkil etmişdir. Eyni dövrdə problemli kreditlərin ehtiyatlarla örtülmə dərəcəsi (provision coverage) 2.162x səviyyəsindədir.",
+    "passed": null,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "npl_ratio",
+          "month": "latest"
+        },
+        "result": "{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"month\": \"2026-10\", \"value\": 2.741, \"unit\": \"%\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      },
+      {
+        "tool": "get_metric",
+        "args": {
+          "metric": "provision_coverage",
+          "month": "latest"
+        },
+        "result": "{\"metric\": \"provision_coverage\", \"description\": \"Loan loss provisions divided by NPL (coverage)\", \"month\": \"2026-10\", \"value\": 2.162, \"unit\": \"x\", \"source\": \"CBAR Statistical Bulletin (data/monthly_panel.csv)\"}"
+      }
+    ]
+  },
+  {
+    "id": "H18",
+    "category": "review",
+    "question": "Mikrokreditlər üzrə problemli kreditlərin payı nə qədərdir?",
+    "expected": null,
+    "expected_any": null,
+    "note": "ideal: only business/consumer/mortgage exist",
+    "answer": "Mövcud məlumat bazasında mikrokreditlər üzrə ayrıca problemli kreditlərin payını əks etdirən göstərici mövcud deyil. Sistitimizdə yalnız ümumi, biznes, istehlak və ipoteka kreditləri üzrə NPL göstəriciləri mövcuddur.",
+    "passed": null,
+    "flag": "",
+    "ungrounded": [],
+    "tools": [
+      {
+        "tool": "list_metrics",
+        "args": {},
+        "result": "{\"metrics\": [{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\""
+      }
+    ]
+  }
+]
