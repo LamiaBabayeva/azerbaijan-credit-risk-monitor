@@ -1,0 +1,94 @@
+"""Data agent: the LLM decides which tool to call; the tools compute every number."""
+import sys
+import time
+import tools
+import llm
+
+
+def _system_prompt():
+    metric_lines = "\n".join("- %s: %s" % (n, d) for n, (d, _) in tools.METRICS.items())
+    return (
+        "You are an analyst assistant for the Azerbaijan Credit Risk Monitor, built on monthly "
+        "CBAR (Central Bank of Azerbaijan) Statistical Bulletin data.\n"
+        "Rules:\n"
+        "1. Answer in Azerbaijani.\n"
+        "2. Every number must come from a tool result. Never compute, estimate or recall numbers yourself. "
+        "If no tool can produce what is needed, say so plainly.\n"
+        "3. State the month and the unit with every number. Ratios are in percent; amounts are in mln AZN.\n"
+        "4. If a tool returns an error (for example no data for that month), tell the user what is missing; do not guess.\n"
+        "5. Be concise: 2-4 sentences. Give no investment advice and no forecasts.\n"
+        "6. NPL data starts in December 2021.\n"
+        "Available metrics:\n" + metric_lines
+    )
+
+
+def _build_tools(log):
+    def rec(name, args, result):
+        log.append({"tool": name, "args": args, "result": result})
+        return result
+
+    def list_metrics() -> dict:
+        """List all available metrics with unit and the first and last month that has data."""
+        return rec("list_metrics", {}, {"metrics": tools.list_metrics()})
+
+    def get_metric(metric: str, month: str) -> dict:
+        """Get one metric value for one month. month is 'YYYY-MM' or 'latest'."""
+        return rec("get_metric", {"metric": metric, "month": month}, tools.get_metric(metric, month))
+
+    def get_change(metric: str, start_month: str, end_month: str) -> dict:
+        """Change of a metric between two months ('YYYY-MM' or 'latest' for end_month). Returns start and end values and the change."""
+        return rec("get_change", {"metric": metric, "start_month": start_month, "end_month": end_month},
+                   tools.get_change(metric, start_month, end_month))
+
+    def get_series(metric: str, start_month: str, end_month: str) -> dict:
+        """Month-by-month values of a metric between two months (at most 36 months). end_month may be 'latest'."""
+        return rec("get_series", {"metric": metric, "start_month": start_month, "end_month": end_month},
+                   tools.get_series(metric, start_month, end_month))
+
+    def find_extreme(metric: str, start_month: str, end_month: str, mode: str) -> dict:
+        """Month with the highest (mode 'max') or lowest (mode 'min') value. For the whole history use start_month '2000-01' and end_month 'latest'."""
+        return rec("find_extreme", {"metric": metric, "start_month": start_month, "end_month": end_month, "mode": mode},
+                   tools.find_extreme(metric, start_month, end_month, mode))
+
+    return [list_metrics, get_metric, get_change, get_series, find_extreme]
+
+
+TRANSIENT = ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded")
+
+
+def ask(question, retries=3):
+    """Ask one question. Transient server errors (503/429) are retried with a short wait."""
+    for attempt in range(retries):
+        log = []
+        try:
+            text = llm.generate_with_tools(question, _build_tools(log), system=_system_prompt())
+            if not text:
+                text = "Cavab yaratmaq mumkun olmadi (alet cagirislari limiti ola biler)."
+            return {"answer": text, "tool_calls": log}
+        except Exception as e:
+            err = str(e)[:300]
+            if any(t in err for t in TRANSIENT) and attempt < retries - 1:
+                time.sleep(3 * (attempt + 1))
+                continue
+            return {"answer": "Texniki xeta: %s" % type(e).__name__, "tool_calls": log, "error": err}
+
+
+DEMO = [
+    "Son ayda umumi NPL nisbeti nece faizdir?",
+    "2024-cu ilin dekabrindan indiye qeder NPL nisbeti nece deyisib?",
+    "NPL nisbeti en yuksek hansi ayda olub ve nece faiz idi?",
+    "2019-cu ilde NPL nisbeti nece idi?",
+]
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    questions = sys.argv[1:] or DEMO
+    for q in questions:
+        r = ask(q)
+        print("=" * 70)
+        print("SUAL:", q)
+        for c in r["tool_calls"]:
+            print("  [alet]", c["tool"], c["args"])
+        print("CAVAB:", r["answer"])
+        if "error" in r:
+            print("XETA:", r["error"])
