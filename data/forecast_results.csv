@@ -1,0 +1,7 @@
+üfüq,model,MAE,RMSE
+1,naive,0.077,0.101
+1,Ridge: yalnız keçmiş dəyişmələr,0.105,0.12
+1,Ridge: + faiz + kredit artımı,0.094,0.113
+3,naive,0.135,0.164
+3,Ridge: yalnız keçmiş dəyişmələr,0.227,0.268
+3,Ridge: + faiz + kredit artımı,0.172,0.208

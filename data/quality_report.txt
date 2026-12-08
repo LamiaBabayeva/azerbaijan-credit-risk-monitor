@@ -1,0 +1,23 @@
+Months in panel: 262 (2005-01-31 .. 2026-10-31)
+Months with NPL: 59 (2021-12-31 .. 2026-10-31)
+[1] NPL segments sum vs total: max abs diff = 0.0000 mln
+[2] Loan segments sum vs total (5.5): max abs diff = 0.1000 mln
+[3] Loans 5.5 vs balance-sheet 5.2: max abs diff = 0.1084 mln
+[4] NPL ratio total recomputed vs reported: max abs diff = 0.00032
+[4] NPL ratio_business recomputed vs reported: max abs diff = 0.00038
+[4] NPL ratio_consumer recomputed vs reported: max abs diff = 0.00056
+[4] NPL ratio_mortgage recomputed vs reported: max abs diff = 0.00013
+[5] Gaps in monthly index (days between obs): min=28, max=31
+[6] Missing values in the NPL window:
+npl_total                    0
+loans_total                  0
+bs_loan_loss_provisions      0
+pl_loan_loss_charge_month    0
+[7] Latest month (key figures):
+npl_total               938.9965
+loans_total           34260.4762
+npl_ratio                 0.0274
+npl_ratio_business        0.0274
+npl_ratio_consumer        0.0365
+npl_ratio_mortgage        0.0079
+provision_coverage        2.1623

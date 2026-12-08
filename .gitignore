@@ -1,0 +1,26 @@
+﻿# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Secrets (API açarları)
+.env
+
+# Windows / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Virtual environments
+venv/
+.venv/
+
+# Raw CBAR files (download from CBAR website)
+data/raw/
+
+# Excel files (raw CBAR bulletins)
+*.xlsx
+
+# Personal documents
+*.pdf
