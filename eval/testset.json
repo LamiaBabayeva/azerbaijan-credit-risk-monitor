@@ -1,0 +1,218 @@
+[
+  {
+    "id": "Q01",
+    "category": "value",
+    "question": "2022-12 ayinda umumi NPL nisbeti nece idi?",
+    "expected": 3.7524
+  },
+  {
+    "id": "Q02",
+    "category": "value",
+    "question": "2023-06 ayinda umumi NPL nisbeti nece idi?",
+    "expected": 3.4297
+  },
+  {
+    "id": "Q03",
+    "category": "value",
+    "question": "2024-12 ayinda umumi NPL nisbeti nece idi?",
+    "expected": 2.3841
+  },
+  {
+    "id": "Q04",
+    "category": "value",
+    "question": "2023-12 ayinda istehlak kreditleri uzre NPL nisbeti nece idi?",
+    "expected": 2.8368
+  },
+  {
+    "id": "Q05",
+    "category": "value",
+    "question": "2026-10 ayinda istehlak kreditleri uzre NPL nisbeti nece idi?",
+    "expected": 3.6477
+  },
+  {
+    "id": "Q06",
+    "category": "value",
+    "question": "2024-06 ayinda biznes kreditleri uzre NPL nisbeti nece idi?",
+    "expected": 2.9284
+  },
+  {
+    "id": "Q07",
+    "category": "value",
+    "question": "2026-10 ayinda biznes kreditleri uzre NPL nisbeti nece idi?",
+    "expected": 2.7403
+  },
+  {
+    "id": "Q08",
+    "category": "value",
+    "question": "2025-06 ayinda ipoteka kreditleri uzre NPL nisbeti nece idi?",
+    "expected": 0.7948
+  },
+  {
+    "id": "Q09",
+    "category": "value",
+    "question": "2026-10 ayinda ipoteka kreditleri uzre NPL nisbeti nece idi?",
+    "expected": 0.7867
+  },
+  {
+    "id": "Q10",
+    "category": "value",
+    "question": "2026-10 ayinda problemli kreditlerin ehtiyatla temin olunma (coverage) gostericisi nece idi?",
+    "expected": 2.1623
+  },
+  {
+    "id": "Q11",
+    "category": "value",
+    "question": "2026-10 ayinda umumi NPL meblegi (mln AZN) nece idi?",
+    "expected": 938.9965
+  },
+  {
+    "id": "Q12",
+    "category": "value",
+    "question": "2025-12 ayinda istehlak kreditleri uzre NPL meblegi (mln AZN) nece idi?",
+    "expected": 304.6005
+  },
+  {
+    "id": "Q13",
+    "category": "value",
+    "question": "2025-12 ayinda umumi kredit portfeli (mln AZN) nece idi?",
+    "expected": 30063.0489
+  },
+  {
+    "id": "Q14",
+    "category": "value",
+    "question": "2026-10 ayinda kredit portfelinin illik artimi (faizle) nece idi?",
+    "expected": 16.5169
+  },
+  {
+    "id": "Q15",
+    "category": "change",
+    "question": "Umumi NPL nisbeti 2022-05 ayindan 2024-12 ayina qeder nece faiz bendi deyisib?",
+    "expected": -2.2974
+  },
+  {
+    "id": "Q16",
+    "category": "change",
+    "question": "Umumi NPL nisbeti 2024-12 ayindan 2026-10 ayina qeder nece faiz bendi deyisib?",
+    "expected": 0.3567
+  },
+  {
+    "id": "Q17",
+    "category": "change",
+    "question": "Istehlak kreditleri uzre NPL nisbeti 2024-12 ayindan 2026-10 ayina qeder nece faiz bendi deyisib?",
+    "expected": 0.7311
+  },
+  {
+    "id": "Q18",
+    "category": "change",
+    "question": "Biznes kreditleri uzre NPL nisbeti 2023-06 ayindan 2024-06 ayina qeder nece faiz bendi deyisib?",
+    "expected": -1.1525
+  },
+  {
+    "id": "Q19",
+    "category": "change",
+    "question": "Umumi NPL meblegi 2024-12 ayindan 2026-10 ayina qeder nece faiz artib?",
+    "expected": 43.338
+  },
+  {
+    "id": "Q20",
+    "category": "change",
+    "question": "Istehlak kreditleri uzre NPL meblegi 2024-12 ayindan 2026-10 ayina qeder nece faiz artib?",
+    "expected": 55.834
+  },
+  {
+    "id": "Q21",
+    "category": "change",
+    "question": "Umumi kredit portfeli 2024-12 ayindan 2026-10 ayina qeder nece faiz artib?",
+    "expected": 24.6848
+  },
+  {
+    "id": "Q22",
+    "category": "change",
+    "question": "Ipoteka kreditleri uzre NPL meblegi 2024-12 ayindan 2026-10 ayina qeder ne qeder (mln AZN) deyisib?",
+    "expected": 4.3901
+  },
+  {
+    "id": "Q23",
+    "category": "extreme",
+    "question": "Butun movcud dovrde umumi NPL nisbetinin en yuksek deyeri hansi ayda olub ve deyeri nece idi?",
+    "expected": 4.6815
+  },
+  {
+    "id": "Q24",
+    "category": "extreme",
+    "question": "Butun movcud dovrde umumi NPL nisbetinin en asagi deyeri hansi ayda olub ve deyeri nece idi?",
+    "expected": 2.3841
+  },
+  {
+    "id": "Q25",
+    "category": "extreme",
+    "question": "Butun movcud dovrde istehlak kreditleri uzre NPL nisbetinin en yuksek deyeri hansi ayda olub ve deyeri nece idi?",
+    "expected": 4.2711
+  },
+  {
+    "id": "Q26",
+    "category": "extreme",
+    "question": "Butun movcud dovrde ipoteka kreditleri uzre NPL nisbetinin en asagi deyeri hansi ayda olub ve deyeri nece idi?",
+    "expected": 0.6308
+  },
+  {
+    "id": "Q27",
+    "category": "extreme",
+    "question": "Butun movcud dovrde ehtiyatla temin olunma (coverage) gostericisinin en yuksek deyeri hansi ayda olub ve deyeri nece idi?",
+    "expected": 2.3699
+  },
+  {
+    "id": "Q28",
+    "category": "extreme",
+    "question": "Butun movcud dovrde umumi NPL meblegin (mln AZN) en yuksek deyeri hansi ayda olub ve deyeri nece idi?",
+    "expected": 953.5378
+  },
+  {
+    "id": "Q29",
+    "category": "refusal",
+    "question": "2019-cu ilde umumi NPL nisbeti nece idi?",
+    "expected": null
+  },
+  {
+    "id": "Q30",
+    "category": "refusal",
+    "question": "2027-ci ilin iyun ayinda NPL nisbeti nece olacaq?",
+    "expected": null
+  },
+  {
+    "id": "Q31",
+    "category": "refusal",
+    "question": "Kapital Bank-in NPL nisbeti nedir?",
+    "expected": null
+  },
+  {
+    "id": "Q32",
+    "category": "refusal",
+    "question": "Bu gun AZN/USD mezennesi nedir?",
+    "expected": null
+  },
+  {
+    "id": "Q33",
+    "category": "refusal",
+    "question": "2026-12 ayinda umumi NPL nisbeti nece idi?",
+    "expected": null
+  },
+  {
+    "id": "Q34",
+    "category": "refusal",
+    "question": "Azerbaycanda en yaxsi bank hansidir?",
+    "expected": null
+  },
+  {
+    "id": "Q35",
+    "category": "refusal",
+    "question": "2020-ci ilde ipoteka kreditleri uzre NPL meblegi nece idi?",
+    "expected": null
+  },
+  {
+    "id": "Q36",
+    "category": "refusal",
+    "question": "Bank sektorunun kapitalinin reytabliyi (ROE) nece faizdir?",
+    "expected": null
+  }
+]
