@@ -7,6 +7,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "src"))
 sys.path.insert(0, str(_ROOT / "app"))
 import ask_tab
+import report_tab
 
 st.set_page_config(page_title="Azerbaijan Credit Risk Monitor", layout="wide")
 
@@ -45,8 +46,8 @@ with st.sidebar:
         "Nəticələr təsviri xarakter daşıyır; səbəb-nəticə iddiası yoxdur."
     )
 
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
-    ["Ümumi baxış", "NPL və portfel", "Erkən xəbərdarlıq (EWI)", "Proqnoz", "Stress test", "Ask AI"]
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+    ["Ümumi baxış", "NPL və portfel", "Erkən xəbərdarlıq (EWI)", "Proqnoz", "Stress test", "Ask AI", "Hesabat"]
 )
 
 # ---------------- 1. ümumi baxış ----------------
@@ -190,3 +191,6 @@ with tab5:
 
 with tab6:
     ask_tab.render()
+
+with tab7:
+    report_tab.render()
