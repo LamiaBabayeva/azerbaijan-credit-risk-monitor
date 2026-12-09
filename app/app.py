@@ -52,7 +52,7 @@ with st.sidebar:
     )
 
 tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
-    ["Ümumi baxış", "NPL və portfel", "Erkən xəbərdarlıq (EWI)", "Proqnoz", "Stress test", "Ask AI", "Hesabat"]
+    ["Ümumi baxış", "NPL və portfel", "Erkən xəbərdarlıq (EWI)", "Proqnoz", "Stress test", "Hesabat", "Ask AI"]
 )
 
 # ---------------- 1. ümumi baxış ----------------
@@ -198,7 +198,7 @@ with tab5:
 
 
 with tab6:
-    ask_tab.render()
+    report_tab.render()
 
 with tab7:
-    report_tab.render()
+    ask_tab.render()
