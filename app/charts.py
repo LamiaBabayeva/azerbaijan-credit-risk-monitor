@@ -41,3 +41,24 @@ def bars(df, height=340):
         y=alt.Y("deyer:Q", title=None),
         color=_color(df.columns), tooltip=tip).properties(height=height)
     st.altair_chart(chart, use_container_width=True)
+
+
+def fan(hist, fc, last_months=36, height=340):
+    hist = hist.dropna().iloc[-last_months:]
+    idx = pd.to_datetime(hist.index)
+    last_ay, last_v = idx[-1], float(hist.iloc[-1])
+    hd = pd.DataFrame({"ay": idx, "deyer": hist.values})
+    rows = [{"ay": last_ay, "mid": last_v, "low": last_v, "high": last_v}]
+    for _, r in fc.iterrows():
+        rows.append({"ay": last_ay + pd.DateOffset(months=int(r.iloc[0])),
+                     "mid": float(r.iloc[1]), "low": float(r.iloc[2]), "high": float(r.iloc[3])})
+    fd = pd.DataFrame(rows)
+    sc = alt.Scale(zero=False)
+    x = alt.X("ay:T", title=None, axis=alt.Axis(format="%Y", tickCount="year", labelAngle=0))
+    hist_line = alt.Chart(hd).mark_line(color="#E6EDF7", strokeWidth=2.2).encode(
+        x=x, y=alt.Y("deyer:Q", title=None, scale=sc))
+    band = alt.Chart(fd).mark_area(opacity=0.25, color="#2DD4BF").encode(
+        x="ay:T", y=alt.Y("low:Q", title=None, scale=sc), y2="high:Q")
+    mid = alt.Chart(fd).mark_line(color="#2DD4BF", strokeDash=[6, 4], strokeWidth=2).encode(
+        x="ay:T", y=alt.Y("mid:Q", title=None, scale=sc))
+    st.altair_chart((band + hist_line + mid).properties(height=height), use_container_width=True)

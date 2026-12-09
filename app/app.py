@@ -58,15 +58,16 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
 with tab1:
     st.subheader(f"Son ay: {last_date:%Y-%m}")
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Kredit portfeli (mln AZN)", f"{last['loans_total']:,.0f}")
-    c2.metric("NPL (mln AZN)", f"{last['npl_total']:,.0f}")
-    c3.metric("NPL əmsalı", f"{last['npl_ratio'] * 100:.2f}%")
-    c4.metric("Ehtiyat / NPL", f"{last['provision_coverage']:.2f}x")
+    c1.metric("Kredit portfeli (mln AZN)", f"{last['loans_total']:,.0f}", f"{(last['loans_total'] / panel.iloc[-2]['loans_total'] - 1) * 100:+.1f}%", delta_color="off")
+    c2.metric("NPL (mln AZN)", f"{last['npl_total']:,.0f}", f"{(last['npl_total'] / panel.iloc[-2]['npl_total'] - 1) * 100:+.1f}%", delta_color="inverse")
+    c3.metric("NPL əmsalı", f"{last['npl_ratio'] * 100:.2f}%", f"{(last['npl_ratio'] - panel.iloc[-2]['npl_ratio']) * 100:+.2f} pp", delta_color="inverse")
+    c4.metric("Ehtiyat / NPL", f"{last['provision_coverage']:.2f}x", f"{last['provision_coverage'] - panel.iloc[-2]['provision_coverage']:+.2f}x", delta_color=("off" if abs(last['provision_coverage'] - panel.iloc[-2]['provision_coverage']) < 0.02 else "normal"))
     c5, c6, c7, c8 = st.columns(4)
     c5.metric("Kredit ehtiyatı (mln AZN)", f"{last['bs_loan_loss_provisions']:,.0f}")
     c6.metric("Bank kapitalı (mln AZN)", f"{last['bs_total_capital']:,.0f}")
     c7.metric("Aylıq xalis mənfəət (mln AZN)", f"{last['pl_net_profit_month']:,.0f}")
     c8.metric("NPL / kapital", f"{last['npl_total'] / last['bs_total_capital'] * 100:.1f}%")
+    st.caption("Oxlar əvvəlki aya nisbətən dəyişməni göstərir; qırmızı = risk artımı.")
 
     st.subheader("NPL əmsalı (%), seqmentlər üzrə")
     seg = panel[["npl_ratio", "npl_ratio_business", "npl_ratio_consumer", "npl_ratio_mortgage"]] * 100
@@ -143,6 +144,8 @@ with tab4:
     )
     st.subheader("Naive proqnoz və tarixi xətalara əsaslanan interval (10%–90%)")
     st.dataframe(fc_int, hide_index=True)
+    st.subheader("NPL əmsalı: tarixçə və naive proqnoz aralığı")
+    charts.fan(panel["npl_ratio"] * 100, fc_int)
     st.caption("İnterval naive xətalarının tarixi paylanmasına əsaslanır, model etibarlılığı iddiası deyil.")
 
 # ---------------- 5. stress test ----------------
