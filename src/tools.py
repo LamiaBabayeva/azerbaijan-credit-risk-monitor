@@ -187,6 +187,71 @@ def combine_metrics(metric_a, metric_b, month, operation):
             "value": round(value, 3 if unit == "%" else 2), "unit": unit, "source": SOURCE}
 
 
+SNAPSHOT_METRICS = ["npl_ratio", "npl_ratio_business", "npl_ratio_consumer", "npl_ratio_mortgage",
+                    "npl_total", "loans_total", "provision_coverage", "loan_growth_yoy", "npl_growth_yoy"]
+BAD_WHEN_UP = {"npl_ratio", "npl_ratio_business", "npl_ratio_consumer", "npl_ratio_mortgage", "npl_total", "npl_growth_yoy"}
+GOOD_WHEN_UP = {"provision_coverage"}
+# a change smaller than this is called "flat": 0.02 pp / 0.02 x / 0.5 % (the author's own thresholds)
+
+
+def _az(direction, signal):
+    word = {"up": "art\u0131b", "down": "azal\u0131b", "flat": "sabit qal\u0131b"}[direction]
+    extra = {"worse": "pisl\u0259\u015fib", "better": "yax\u015f\u0131la\u015f\u0131b"}.get(signal)
+    return word + ", " + extra if extra else word
+
+
+def _compare(df, metric, m_now, m_then):
+    if m_then not in df.index or pd.isna(df.loc[m_then, metric]):
+        return None
+    kind = METRICS[metric][1]
+    now, then = float(df.loc[m_now, metric]), float(df.loc[m_then, metric])
+    if kind == "amount":
+        if then == 0:
+            return None
+        change, unit = (now / then - 1) * 100, "pct_relative"
+        flat = abs(change) < 0.5
+    elif kind == "ratio":
+        change, unit = (now - then) * 100, "pp"
+        flat = abs(change) < 0.02
+    else:
+        change, unit = now - then, "x"
+        flat = abs(change) < 0.02
+    direction = "flat" if flat else ("up" if change > 0 else "down")
+    if direction == "flat" or (metric not in BAD_WHEN_UP and metric not in GOOD_WHEN_UP):
+        signal = "neutral"
+    elif (direction == "up") == (metric in BAD_WHEN_UP):
+        signal = "worse"
+    else:
+        signal = "better"
+    return {"month": m_then, "value": _fmt(then, kind)[0], "change": round(change, 3),
+            "change_unit": unit, "direction": direction, "signal": signal,
+            "az": _az(direction, signal)}
+
+
+def monthly_snapshot(month="latest"):
+    """Key credit risk indicators for one month with change vs previous month and vs a year earlier."""
+    df = _load()
+    s = df["npl_ratio"].dropna()
+    if month == "latest":
+        m = s.index[-1]
+    else:
+        m = str(month)[:7]
+        if m not in s.index:
+            return _err("No NPL data for %s. Data covers %s to %s." % (m, s.index[0], s.index[-1]))
+    per = pd.Period(m, "M")
+    prev, ago = str(per - 1), str(per - 12)
+    rows = []
+    for metric in SNAPSHOT_METRICS:
+        v = df.loc[m, metric]
+        if pd.isna(v):
+            continue
+        value, unit = _fmt(v, METRICS[metric][1])
+        rows.append({"metric": metric, "description": METRICS[metric][0], "unit": unit, "value": value,
+                     "vs_previous_month": _compare(df, metric, m, prev),
+                     "vs_year_ago": _compare(df, metric, m, ago)})
+    return {"month": m, "previous_month": prev, "year_ago_month": ago, "indicators": rows, "source": SOURCE}
+
+
 TOOL_FUNCTIONS = {
     "list_metrics": list_metrics,
     "get_metric": get_metric,
@@ -194,4 +259,5 @@ TOOL_FUNCTIONS = {
     "get_series": get_series,
     "find_extreme": find_extreme,
     "combine_metrics": combine_metrics,
+    "monthly_snapshot": monthly_snapshot,
 }

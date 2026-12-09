@@ -13,6 +13,7 @@ def _system_prompt():
         "11. Today is %s. The latest month with data is %s. 'Last year' means the previous calendar year; 'end of the year' means December. Always say which month you used.\n" % (date.today().isoformat(), latest)
         + "12. NPL ratio = NPL amount / loan portfolio. When asked why a ratio changed, call get_change for both npl_total and loans_total over the same period and show which side moved.\n"
         + "13. Keep the units exactly as the tools return them (mln AZN, %); never convert numbers to other units such as billions.\n"
+        + "14. For summary, report or overview questions call monthly_snapshot once. Lead with the NPL ratio, state each direction in words (increased or decreased) and say which changes are worse or better as given by the signal field. Express provision coverage as a multiple (x times); a lower coverage means weaker protection against NPL. Do not invent causes.\n"
     )
     return (
         "You are an analyst assistant for the Azerbaijan Credit Risk Monitor, built on monthly "
@@ -30,6 +31,9 @@ def _system_prompt():
         "9. For why-questions do not invent causes. Show the relevant numbers (for example the change of the NPL amount and of the loan portfolio over the same period) and say the data itself does not explain causes.\n"
         "10. For sums, differences or shares of amounts use combine_metrics. Never add or divide numbers yourself.\n"
         + date_rule + "Available metrics:\n" + metric_lines
+        + "15. For report questions you may write up to 6 short sentences, overriding the length limit. Cover in this order: (a) total NPL ratio and its monthly and yearly direction; (b) the three segments, consumer, business and mortgage, saying which got worse and which got better by the signal field; (c) NPL amount and loan portfolio with the yearly change; (d) provision coverage written as a number followed by the word d?f? (never the letter x), with its direction. Use the exact numbers from monthly_snapshot only.\n"
+        + "16. Never write the English words up, down, flat, better, worse or neutral. Translate each signal: worse = pisl??ib, better = yax??la??b, neutral or flat = sabit qal?b. Apply a signal only to the indicator it belongs to: say the NPL amount and the loan portfolio in separate clauses, because the NPL amount can be worse while the loan portfolio growth is neutral. Never put a signal in parentheses.\n"
+        + "17. Each comparison in monthly_snapshot has an az field with the exact Azerbaijani wording of the change. Use that wording as given and never replace it with your own. Never describe a change as sabit qal\u0131b unless the az field says so. For the three segments mention both the monthly and the yearly comparison.\n"
     )
 
 
@@ -66,7 +70,11 @@ def _build_tools(log):
         return rec("combine_metrics", {"metric_a": metric_a, "metric_b": metric_b, "month": month, "operation": operation},
                    tools.combine_metrics(metric_a, metric_b, month, operation))
 
-    return [list_metrics, get_metric, get_change, get_series, find_extreme, combine_metrics]
+    def monthly_snapshot(month: str) -> dict:
+        """Overview of the key credit risk indicators for one month ('YYYY-MM' or 'latest'): NPL ratios, NPL amount, loan portfolio, provision coverage and growth rates, each with its change versus the previous month and a year earlier, a direction (up/down/flat) and a signal (better/worse/neutral). Use it for summary, report or overview questions."""
+        return rec("monthly_snapshot", {"month": month}, tools.monthly_snapshot(month))
+
+    return [list_metrics, get_metric, get_change, get_series, find_extreme, combine_metrics, monthly_snapshot]
 
 
 TRANSIENT = ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded")
