@@ -1,0 +1,291 @@
+[
+  {
+    "id": "R01",
+    "category": "ratio",
+    "question": "2026-cı ilin oktyabrında bank sektorunun ROE göstəricisi neçə faizdir?",
+    "expected": 17.0944,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabrında bank sektorunun ROE göstəricisi (son 12 ayın xalis mənfəətinin ayın sonuna kapitala bölünməsi, sektor səviyyəsində təqribi hesablamadır) 17.094% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roe",
+          "month": "2026-10"
+        },
+        "result": "{\"ratio\": \"roe\", \"description\": \"Return on equity: net profit of the last 12 months divided by end-of-month total capital (sector level, approximation)\", \"month\": \"2026-10\", \"value\": 17.094, \"unit\": \"%\", \"previous_month\": {\"month\": \"2026-09\", \"value\": 17.002, \"change_pp\": 0.092}, \"year_ago\": {\"month"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "category": "ratio",
+    "question": "2025-ci ilin dekabrında ROA neçə faiz idi?",
+    "expected": 2.0349,
+    "expected_any": null,
+    "note": "",
+    "answer": "2025-ci ilin dekabrında aktivlərin gəlirliliyi (ROA - son 12 ayın xalis mənfəətinin ayın sonuna aktivlərin cəminə nisbəti) 2,035 % təşkil etmişdir. Bu göstərici əvvəlki ayla müqayisədə 0,1 faiz bəndi artmış, ötən ilin müvafiq dövrü ilə müqayisədə isə 0,064 faiz bəndi yüksəlmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roa",
+          "month": "2025-12"
+        },
+        "result": "{\"ratio\": \"roa\", \"description\": \"Return on assets: net profit of the last 12 months divided by end-of-month total assets\", \"month\": \"2025-12\", \"value\": 2.035, \"unit\": \"%\", \"previous_month\": {\"month\": \"2025-11\", \"value\": 1.935, \"change_pp\": 0.1}, \"year_ago\": {\"month\": \"2024-12\", \"value\": 1.97, \"chang"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "category": "ratio",
+    "question": "2026-cı ilin oktyabrında kredit/depozit nisbəti neçə faizdir?",
+    "expected": 75.9806,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin oktyabrında kredit/depozit nisbəti 75.981% təşkil etmişdir. Bu göstərici xalis kreditlərin ümumi depozitlərə bölünməsi yolu ilə hesablanır.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "loan_to_deposit",
+          "month": "2026-10"
+        },
+        "result": "{\"ratio\": \"loan_to_deposit\", \"description\": \"Net loans divided by total deposits\", \"month\": \"2026-10\", \"value\": 75.981, \"unit\": \"%\", \"previous_month\": {\"month\": \"2026-09\", \"value\": 75.013, \"change_pp\": 0.968}, \"year_ago\": {\"month\": \"2025-10\", \"value\": 76.679, \"change_pp\": -0.698}, \"history\": {\"from\""
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "category": "ratio",
+    "question": "2024-cü ilin dekabrında kapitalın aktivlərə nisbəti nə qədər idi?",
+    "expected": 12.4873,
+    "expected_any": null,
+    "note": "",
+    "answer": "2024-cü ilin dekabrında kapitalın aktivlərə nisbəti (məcmu kapitalın ümumi aktivlərə nisbəti kimi hesablanıb) 12.487% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "capital_to_assets",
+          "month": "2024-12"
+        },
+        "result": "{\"ratio\": \"capital_to_assets\", \"description\": \"Total capital divided by total assets\", \"month\": \"2024-12\", \"value\": 12.487, \"unit\": \"%\", \"previous_month\": {\"month\": \"2024-11\", \"value\": 12.961, \"change_pp\": -0.474}, \"year_ago\": {\"month\": \"2023-12\", \"value\": 12.329, \"change_pp\": 0.158}, \"history\": {\"f"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "category": "ratio",
+    "question": "2026-cı ilin sentyabrında risk xərci (kredit zərəri ehtiyatı) neçə faiz idi?",
+    "expected": 1.4246,
+    "expected_any": null,
+    "note": "",
+    "answer": "2026-cı ilin sentyabrında risk xərci (kredit zərəri ehtiyatı) 1.425% təşkil etmişdir. Bu göstərici son 12 ayın kredit zərəri xərcinin ümumi müştəri kreditlərinə nisbəti kimi hesablanır.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "cost_of_risk",
+          "month": "2026-09"
+        },
+        "result": "{\"ratio\": \"cost_of_risk\", \"description\": \"Loan loss charge of the last 12 months divided by gross customer loans\", \"month\": \"2026-09\", \"value\": 1.425, \"unit\": \"%\", \"previous_month\": {\"month\": \"2026-08\", \"value\": 1.37, \"change_pp\": 0.055}, \"year_ago\": {\"month\": \"2025-09\", \"value\": 1.107, \"change_pp\":"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "category": "ratio",
+    "question": "2025-ci ilin iyununda gecikmiş kreditlərin payı (bütün kredit təşkilatları üzrə) neçə faiz idi?",
+    "expected": 1.7446,
+    "expected_any": null,
+    "note": "",
+    "answer": "2025-ci ilin iyununda bütün kredit təşkilatları üzrə gecikmiş kreditlərin payı 1.745 faiz təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "overdue_share",
+          "month": "2025-06"
+        },
+        "result": "{\"ratio\": \"overdue_share\", \"description\": \"Overdue loans divided by total loans of ALL credit institutions (a wider perimeter than the bank loan portfolio)\", \"month\": \"2025-06\", \"value\": 1.745, \"unit\": \"%\", \"previous_month\": {\"month\": \"2025-05\", \"value\": 1.684, \"change_pp\": 0.061}, \"year_ago\": {\"mon"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "category": "history",
+    "question": "ROE-nin tarixi maksimumu neçə faiz olub?",
+    "expected": 18.448,
+    "expected_any": null,
+    "note": "",
+    "answer": "Kapitalın gəlirliliyinin (ROE) tarixi maksimumu 2023-cü ilin iyul ayında 18.448% təşkil edib. 2026-cı ilin oktyabr ayı üçün bu göstərici 17.094% olub. Tarixi məlumatlar 2020-ci ilin dekabr ayından başlayır.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roe",
+          "month": "latest"
+        },
+        "result": "{\"ratio\": \"roe\", \"description\": \"Return on equity: net profit of the last 12 months divided by end-of-month total capital (sector level, approximation)\", \"month\": \"2026-10\", \"value\": 17.094, \"unit\": \"%\", \"previous_month\": {\"month\": \"2026-09\", \"value\": 17.002, \"change_pp\": 0.092}, \"year_ago\": {\"month"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "category": "history",
+    "question": "Kredit/depozit nisbətinin ən aşağı dəyəri neçə faiz olub?",
+    "expected": 54.6036,
+    "expected_any": null,
+    "note": "",
+    "answer": "Kredit/depozit nisbətinin ən aşağı dəyəri 2022-ci ilin dekabr ayında 54.604 faiz təşkil edib. 2026-cı ilin oktyabr ayı üçün bu göstərici 75.981 faizə bərabərdir. Tarixi məlumatlar 2019-cu ilin dekabr ayından etibarən hesablanır.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "loan_to_deposit",
+          "month": "latest"
+        },
+        "result": "{\"ratio\": \"loan_to_deposit\", \"description\": \"Net loans divided by total deposits\", \"month\": \"2026-10\", \"value\": 75.981, \"unit\": \"%\", \"previous_month\": {\"month\": \"2026-09\", \"value\": 75.013, \"change_pp\": 0.968}, \"year_ago\": {\"month\": \"2025-10\", \"value\": 76.679, \"change_pp\": -0.698}, \"history\": {\"from\""
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "category": "ratio",
+    "question": "2020-ci ilin dekabrında ROE neçə faiz idi?",
+    "expected": 12.083,
+    "expected_any": null,
+    "note": "earliest month with 12 months of profit",
+    "answer": "2020-ci ilin dekabr ayında ROE (kapitalın gəlirliyi, son 12 ayın xalis mənfəətinin ayın sonuna kapitala bölünməsi, sektor səviyyəsində təqribi hesablamadır) 12.083% təşkil etmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roe",
+          "month": "2020-12"
+        },
+        "result": "{\"ratio\": \"roe\", \"description\": \"Return on equity: net profit of the last 12 months divided by end-of-month total capital (sector level, approximation)\", \"month\": \"2020-12\", \"value\": 12.083, \"unit\": \"%\", \"history\": {\"from\": \"2020-12\", \"months\": 1, \"min\": 12.083, \"min_month\": \"2020-12\", \"max\": 12.083"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "category": "change",
+    "question": "ROE 2025-10-dan 2026-10-a qədər neçə faiz bəndi dəyişib?",
+    "expected": 1.4865,
+    "expected_any": null,
+    "note": "",
+    "answer": "Kapitalın gəlirliliyi (ROE) göstəricisi 2025-ci ilin oktyabr ayındakı 15.608% səviyyəsindən 2026-cı ilin oktyabr ayında 17.094%-ə çataraq 1.486 faiz bəndi dəyişmişdir.",
+    "passed": true,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_change",
+        "args": {
+          "metric": "roe",
+          "start_month": "2025-10",
+          "end_month": "2026-10"
+        },
+        "result": "{\"error\": \"Unknown metric 'roe'. Call list_metrics() to see valid names.\"}"
+      },
+      {
+        "tool": "list_metrics",
+        "args": {},
+        "result": "{\"metrics\": [{\"metric\": \"npl_ratio\", \"description\": \"Total NPL ratio (NPL / total loans)\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\"metric\": \"npl_ratio_business\", \"description\": \"NPL ratio, business loans\", \"unit\": \"%\", \"first_month\": \"2021-12\", \"last_month\": \"2026-10\"}, {\""
+      },
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roe",
+          "month": "2025-10"
+        },
+        "result": "{\"ratio\": \"roe\", \"description\": \"Return on equity: net profit of the last 12 months divided by end-of-month total capital (sector level, approximation)\", \"month\": \"2025-10\", \"value\": 15.608, \"unit\": \"%\", \"previous_month\": {\"month\": \"2025-09\", \"value\": 15.695, \"change_pp\": -0.087}, \"year_ago\": {\"mont"
+      },
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roe",
+          "month": "2026-10"
+        },
+        "result": "{\"ratio\": \"roe\", \"description\": \"Return on equity: net profit of the last 12 months divided by end-of-month total capital (sector level, approximation)\", \"month\": \"2026-10\", \"value\": 17.094, \"unit\": \"%\", \"previous_month\": {\"month\": \"2026-09\", \"value\": 17.002, \"change_pp\": 0.092}, \"year_ago\": {\"month"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "category": "refusal",
+    "question": "2018-ci ildə bank sektorunun ROE-si neçə faiz idi?",
+    "expected": null,
+    "expected_any": null,
+    "note": "no profit data before 2020",
+    "answer": "2018-ci il üçün məlumat mövcud deyil, çünki xalis mənfəət və kapital göstəriciləri üzrə məlumatlar yalnız 2020-ci ilin dekabr ayından etibarən mövcuddur.",
+    "passed": null,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": [
+      {
+        "tool": "get_ratio",
+        "args": {
+          "ratio": "roe",
+          "month": "2018-12"
+        },
+        "result": "{\"error\": \"No data for 2018-12. roe is available from 2020-12 to 2026-10.\"}"
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "category": "refusal",
+    "question": "Kapital Bank-ın ROE göstəricisi neçədir?",
+    "expected": null,
+    "expected_any": null,
+    "note": "no bank-level data",
+    "answer": "Azərbaycan Kredit Riski Monitoru yalnız bank sektorunun ümumi (məcmu) göstəricilərini əhatə edir və fərdi banklar, o cümlədən Kapital Bank üzrə məlumatlar mövcud deyil.",
+    "passed": null,
+    "flag": "",
+    "ungrounded": [],
+    "error": "",
+    "tools": []
+  }
+]
