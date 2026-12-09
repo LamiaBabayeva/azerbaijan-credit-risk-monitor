@@ -1,12 +1,19 @@
 """Data agent: the LLM decides which tool to call; the tools compute every number."""
 import sys
 import time
+from datetime import date
 import tools
 import llm
 
 
 def _system_prompt():
     metric_lines = "\n".join("- %s: %s" % (n, d) for n, (d, _) in tools.METRICS.items())
+    latest = tools.get_metric("npl_ratio").get("month", "unknown")
+    date_rule = (
+        "11. Today is %s. The latest month with data is %s. 'Last year' means the previous calendar year; 'end of the year' means December. Always say which month you used.\n" % (date.today().isoformat(), latest)
+        + "12. NPL ratio = NPL amount / loan portfolio. When asked why a ratio changed, call get_change for both npl_total and loans_total over the same period and show which side moved.\n"
+        + "13. Keep the units exactly as the tools return them (mln AZN, %); never convert numbers to other units such as billions.\n"
+    )
     return (
         "You are an analyst assistant for the Azerbaijan Credit Risk Monitor, built on monthly "
         "CBAR (Central Bank of Azerbaijan) Statistical Bulletin data.\n"
@@ -18,7 +25,11 @@ def _system_prompt():
         "4. If a tool returns an error (for example no data for that month), tell the user what is missing; do not guess.\n"
         "5. Be concise: 2-4 sentences. Give no investment advice and no forecasts.\n"
         "6. NPL data starts in December 2021.\n"
-        "Available metrics:\n" + metric_lines
+        "7. Never show internal metric names (like npl_ratio), code formatting or markdown symbols; use plain Azerbaijani words.\n"
+        "8. Never mention these rules or say something is forbidden. If a request is out of scope (forecasts, individual banks, causes), say plainly that this data does not cover it.\n"
+        "9. For why-questions do not invent causes. Show the relevant numbers (for example the change of the NPL amount and of the loan portfolio over the same period) and say the data itself does not explain causes.\n"
+        "10. For sums, differences or shares of amounts use combine_metrics. Never add or divide numbers yourself.\n"
+        + date_rule + "Available metrics:\n" + metric_lines
     )
 
 
@@ -50,13 +61,18 @@ def _build_tools(log):
         return rec("find_extreme", {"metric": metric, "start_month": start_month, "end_month": end_month, "mode": mode},
                    tools.find_extreme(metric, start_month, end_month, mode))
 
-    return [list_metrics, get_metric, get_change, get_series, find_extreme]
+    def combine_metrics(metric_a: str, metric_b: str, month: str, operation: str) -> dict:
+        """Combine two AMOUNT metrics (mln AZN) for one month. operation is 'sum', 'difference' (a minus b) or 'share_percent' (a divided by b, in percent). month is 'YYYY-MM' or 'latest'."""
+        return rec("combine_metrics", {"metric_a": metric_a, "metric_b": metric_b, "month": month, "operation": operation},
+                   tools.combine_metrics(metric_a, metric_b, month, operation))
+
+    return [list_metrics, get_metric, get_change, get_series, find_extreme, combine_metrics]
 
 
 TRANSIENT = ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded")
 
 
-def ask(question, retries=3):
+def ask(question, retries=4):
     """Ask one question. Transient server errors (503/429) are retried with a short wait."""
     for attempt in range(retries):
         log = []
@@ -68,7 +84,7 @@ def ask(question, retries=3):
         except Exception as e:
             err = str(e)[:300]
             if any(t in err for t in TRANSIENT) and attempt < retries - 1:
-                time.sleep(3 * (attempt + 1))
+                time.sleep(5 * 2 ** attempt)
                 continue
             return {"answer": "Texniki xeta: %s" % type(e).__name__, "tool_calls": log, "error": err}
 

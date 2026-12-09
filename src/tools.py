@@ -1,4 +1,4 @@
-﻿"""Data tools. The LLM never computes numbers itself: it calls these functions.
+"""Data tools. The LLM never computes numbers itself: it calls these functions.
 Every function returns a plain dict with value, unit, month and source, or {"error": ...}."""
 from pathlib import Path
 import pandas as pd
@@ -154,10 +154,44 @@ def find_extreme(metric, start_month=None, end_month="latest", mode="max"):
             "range": "%s to %s" % (s.index[0], s.index[-1]), "source": SOURCE}
 
 
+def combine_metrics(metric_a, metric_b, month, operation):
+    """Sum, difference (a - b) or share in percent (a / b * 100) of two amount metrics for one month."""
+    for m in (metric_a, metric_b):
+        e = _check_metric(m)
+        if e:
+            return e
+    if operation not in ("sum", "difference", "share_percent"):
+        return _err("operation must be 'sum', 'difference' (a - b) or 'share_percent' (a / b * 100).")
+    if METRICS[metric_a][1] != "amount" or METRICS[metric_b][1] != "amount":
+        return _err("combine_metrics works only for two amount metrics (mln AZN).")
+    both = _load()[[metric_a, metric_b]].dropna()
+    if month == "latest":
+        if both.empty:
+            return _err("No month with data for both metrics.")
+        m = both.index[-1]
+    else:
+        m = str(month)[:7]
+        if m not in both.index:
+            return _err("No data for both metrics in %s." % m)
+    a, b = float(both.loc[m, metric_a]), float(both.loc[m, metric_b])
+    if operation == "sum":
+        value, unit = a + b, "mln AZN"
+    elif operation == "difference":
+        value, unit = a - b, "mln AZN"
+    else:
+        if b == 0:
+            return _err("Cannot divide by zero.")
+        value, unit = a / b * 100, "%"
+    return {"operation": operation, "metric_a": metric_a, "value_a": round(a, 2),
+            "metric_b": metric_b, "value_b": round(b, 2), "month": m,
+            "value": round(value, 3 if unit == "%" else 2), "unit": unit, "source": SOURCE}
+
+
 TOOL_FUNCTIONS = {
     "list_metrics": list_metrics,
     "get_metric": get_metric,
     "get_change": get_change,
     "get_series": get_series,
     "find_extreme": find_extreme,
+    "combine_metrics": combine_metrics,
 }

@@ -1,4 +1,4 @@
-﻿"""Runs a question set (default eval/testset.json) through the agent and scores the answers.
+"""Runs a question set (default eval/testset.json) through the agent and scores the answers.
 Pass = the expected number is in the answer AND in a tool result (so it was not made up).
 Decimals in the answer that no tool returned are reported as 'ungrounded'."""
 import json
@@ -102,7 +102,7 @@ def main():
             "id": item["id"], "category": item["category"], "question": item["question"],
             "expected": item.get("expected"), "expected_any": item.get("expected_any"),
             "note": item.get("note", ""), "answer": r["answer"], "passed": passed, "flag": flag,
-            "ungrounded": ung,
+            "ungrounded": ung, "error": r.get("error", ""),
             "tools": [{"tool": c["tool"], "args": c["args"],
                        "result": json.dumps(c["result"], ensure_ascii=False)[:300]} for c in calls],
         })
