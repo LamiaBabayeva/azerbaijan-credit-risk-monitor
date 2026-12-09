@@ -13,6 +13,7 @@ import report_tab
 st.set_page_config(page_title="Azerbaijan Credit Risk Monitor", layout="wide")
 
 import theme_css
+import tables
 theme_css.apply()
 
 DATA = "data"
@@ -42,8 +43,8 @@ st.caption(
 with st.sidebar:
     st.header("Haqqında")
     st.write(
-        "Bu panel Azərbaycan bank sektorunun kredit riskini real MBM datası ilə izləyir: "
-        "NPL analizi, erkən xəbərdarlıq indeksi, proqnoz və stress test."
+        "Bu panel Azərbaycan bank sektorunun kredit riskini real CBAR datası ilə izləyir: "
+        "NPL analizi, erkən xəbərdarlıq indeksi, proqnoz, stress test, AI köməkçi və aylıq hesabat."
     )
     st.warning(
         "Data qısadır (59 ay) və yalnız sektor səviyyəsindədir. "
@@ -137,13 +138,13 @@ with tab3:
 # ---------------- 4. proqnoz ----------------
 with tab4:
     st.subheader("Proqnoz: walk-forward nəticələri (test: son 23 ay)")
-    st.dataframe(fc_res, hide_index=True)
+    tables.show(fc_res, hide_index=True)
     st.write(
         "Heç bir model naive bazanı (son dəyər) üstələmədi. Aylıq NPL əmsalı bu nümunədə "
         "təsadüfi gəzintiyə yaxındır."
     )
     st.subheader("Naive proqnoz və tarixi xətalara əsaslanan interval (10%–90%)")
-    st.dataframe(fc_int, hide_index=True)
+    tables.show(fc_int, hide_index=True)
     st.subheader("NPL əmsalı: tarixçə və naive proqnoz aralığı")
     charts.fan(panel["npl_ratio"] * 100, fc_int)
     st.caption("İnterval naive xətalarının tarixi paylanmasına əsaslanır, model etibarlılığı iddiası deyil.")
@@ -191,7 +192,7 @@ with tab5:
     st.subheader("Həssaslıq cədvəli")
     try:
         sens = pd.read_csv(f"{DATA}/stress_test_sensitivity.csv")
-        st.dataframe(sens, hide_index=True)
+        tables.show(sens, hide_index=True)
     except FileNotFoundError:
         st.info("stress_test_sensitivity.csv tapılmadı.")
 
