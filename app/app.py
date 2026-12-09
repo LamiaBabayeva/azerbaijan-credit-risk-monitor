@@ -1,5 +1,12 @@
 import pandas as pd
 import streamlit as st
+import sys
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT / "src"))
+sys.path.insert(0, str(_ROOT / "app"))
+import ask_tab
 
 st.set_page_config(page_title="Azerbaijan Credit Risk Monitor", layout="wide")
 
@@ -38,8 +45,8 @@ with st.sidebar:
         "Nəticələr təsviri xarakter daşıyır; səbəb-nəticə iddiası yoxdur."
     )
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["Ümumi baxış", "NPL və portfel", "Erkən xəbərdarlıq (EWI)", "Proqnoz", "Stress test"]
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+    ["Ümumi baxış", "NPL və portfel", "Erkən xəbərdarlıq (EWI)", "Proqnoz", "Stress test", "Ask AI"]
 )
 
 # ---------------- 1. ümumi baxış ----------------
@@ -179,3 +186,7 @@ with tab5:
         st.dataframe(sens, hide_index=True)
     except FileNotFoundError:
         st.info("stress_test_sensitivity.csv tapılmadı.")
+
+
+with tab6:
+    ask_tab.render()
