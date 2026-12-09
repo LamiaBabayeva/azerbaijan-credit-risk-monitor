@@ -7,9 +7,13 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "src"))
 sys.path.insert(0, str(_ROOT / "app"))
 import ask_tab
+import charts
 import report_tab
 
 st.set_page_config(page_title="Azerbaijan Credit Risk Monitor", layout="wide")
+
+import theme_css
+theme_css.apply()
 
 DATA = "data"
 
@@ -54,20 +58,20 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
 with tab1:
     st.subheader(f"Son ay: {last_date:%Y-%m}")
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Kredit portfeli (mln ₼)", f"{last['loans_total']:,.0f}")
-    c2.metric("NPL (mln ₼)", f"{last['npl_total']:,.0f}")
+    c1.metric("Kredit portfeli (mln AZN)", f"{last['loans_total']:,.0f}")
+    c2.metric("NPL (mln AZN)", f"{last['npl_total']:,.0f}")
     c3.metric("NPL əmsalı", f"{last['npl_ratio'] * 100:.2f}%")
     c4.metric("Ehtiyat / NPL", f"{last['provision_coverage']:.2f}x")
     c5, c6, c7, c8 = st.columns(4)
-    c5.metric("Kredit ehtiyatı (mln ₼)", f"{last['bs_loan_loss_provisions']:,.0f}")
-    c6.metric("Bank kapitalı (mln ₼)", f"{last['bs_total_capital']:,.0f}")
-    c7.metric("Aylıq xalis mənfəət (mln ₼)", f"{last['pl_net_profit_month']:,.0f}")
+    c5.metric("Kredit ehtiyatı (mln AZN)", f"{last['bs_loan_loss_provisions']:,.0f}")
+    c6.metric("Bank kapitalı (mln AZN)", f"{last['bs_total_capital']:,.0f}")
+    c7.metric("Aylıq xalis mənfəət (mln AZN)", f"{last['pl_net_profit_month']:,.0f}")
     c8.metric("NPL / kapital", f"{last['npl_total'] / last['bs_total_capital'] * 100:.1f}%")
 
     st.subheader("NPL əmsalı (%), seqmentlər üzrə")
     seg = panel[["npl_ratio", "npl_ratio_business", "npl_ratio_consumer", "npl_ratio_mortgage"]] * 100
     seg.columns = ["Ümumi", "Biznes", "İstehlak", "İpoteka"]
-    st.line_chart(seg)
+    charts.line(seg)
     st.caption(
         "NPL əmsalı = NPL / kredit portfeli. Əmsalın azalması portfelin böyüməsindən də ola bilər; "
         "növbəti bölməyə baxın."
@@ -78,9 +82,9 @@ with tab2:
     st.subheader("NPL məbləği və kredit portfeli (2021-12 = 100)")
     idx = panel[["npl_total", "loans_total"]] / panel[["npl_total", "loans_total"]].iloc[0] * 100
     idx.columns = ["NPL məbləği", "Kredit portfeli"]
-    st.line_chart(idx)
+    charts.line(idx)
     st.caption(
-        "2022–2024-də əmsalın düşməsi əsasən portfelin böyüməsi (surət sabit, məxrəc artır) hesabına olub. "
+        "2022–2024-də əmsalın düşməsi əsasən portfelin böyüməsi (surət təxminən 11% azalıb, məxrəc təxminən 40% artıb) hesabına olub. "
         "NPL məbləği 2024-ün sonundan yenidən artır."
     )
 
@@ -88,9 +92,9 @@ with tab2:
     sg = panel[["npl_business", "npl_consumer", "npl_mortgage"]]
     sg = sg / sg.iloc[0] * 100
     sg.columns = ["Biznes", "İstehlak", "İpoteka"]
-    st.line_chart(sg)
+    charts.line(sg)
     st.info(
-        "2023-ün 4-cü rübündə biznes NPL-i kəskin azalıb (~135 mln ₼). Ehtiyatlar azalmayıb, "
+        "2023-ün 4-cü rübündə biznes NPL-i kəskin azalıb (~135 mln AZN). Ehtiyatlar azalmayıb, "
         "təxmini silinmə kiçikdir; səbəb bu datadan müəyyən edilə bilmir "
         "(restrukturizasiya, yenidən təsnifat və ya satış ehtimal olunur)."
     )
@@ -104,7 +108,7 @@ with tab3:
     )
     sub = ewi[["kredit_keyfiyyəti", "böyümə_maliyyələşmə", "ewi_B"]].copy()
     sub.columns = ["Kredit keyfiyyəti", "Böyümə / maliyyələşmə", "Ümumi EWI"]
-    st.line_chart(sub)
+    charts.line(sub)
 
     m1, m2, m3 = st.columns(3)
     m1.metric("Ümumi EWI (son ay)", f"{sub.iloc[-1, 2]:.2f}")
@@ -122,7 +126,7 @@ with tab3:
     }
     contrib = ewi[list(names)].rename(columns=names).iloc[-24:]
     contrib.index = contrib.index.strftime("%Y-%m")
-    st.bar_chart(contrib)
+    charts.bars(contrib)
 
     st.caption(
         "İndeksin səviyyəsi baza dövrdən asılıdır və yalnız öz tarixinə nisbətən oxunmalıdır. "
@@ -165,10 +169,10 @@ with tab5:
     shortfall = max(0.0, need - available)
 
     r1, r2, r3, r4 = st.columns(4)
-    r1.metric("Yeni NPL əmsalı", f"{new_npl / L * 100:.1f}%", f"{(new_npl - N) / L * 100:+.1f} pp")
-    r2.metric("Tələb olunan ehtiyat (mln ₼)", f"{need:,.0f}")
-    r3.metric("Mövcud ehtiyat (mln ₼)", f"{available:,.0f}")
-    r4.metric("Kapitala zərbə", f"{shortfall / K * 100:.1f}%", f"{shortfall:,.0f} mln ₼", delta_color="inverse")
+    r1.metric("Yeni NPL əmsalı", f"{new_npl / L * 100:.1f}%", f"{(new_npl - N) / L * 100:+.1f} pp", delta_color="inverse")
+    r2.metric("Tələb olunan ehtiyat (mln AZN)", f"{need:,.0f}")
+    r3.metric("Mövcud ehtiyat (mln AZN)", f"{available:,.0f}")
+    r4.metric("Kapitala zərbə", f"{shortfall / K * 100:.1f}%", (f"{shortfall:,.0f} mln AZN" if shortfall > 0 else None), delta_color="inverse")
 
     if shortfall == 0:
         st.success("Bu fərziyyələrdə ehtiyatlar itkini ödəyir, kapitala toxunulmur.")
@@ -176,7 +180,7 @@ with tab5:
         st.error("Ehtiyatlar kifayət etmir; çatışmazlıq kapitaldan ödənir.")
 
     st.caption(
-        f"Baza ({last_date:%Y-%m}): portfel {L:,.0f}, NPL {N:,.0f}, ehtiyat {P:,.0f}, kapital {K:,.0f} mln ₼. "
+        f"Baza ({last_date:%Y-%m}): portfel {L:,.0f}, NPL {N:,.0f}, ehtiyat {P:,.0f}, kapital {K:,.0f} mln AZN. "
         "Girov, vergi, mənfəət, risk çəkili aktivlər və sağlam kreditlərin pisləşməsi nəzərə alınmır; "
         "ehtiyatlara sağlam kreditlər üzrə ümumi ehtiyatlar da daxildir."
     )
