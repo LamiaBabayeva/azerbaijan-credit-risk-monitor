@@ -106,7 +106,7 @@ with tab3:
     st.subheader("Erkən xəbərdarlıq indeksi (EWI)")
     st.write(
         "0 = 2022-12 – 2026-10 ortalaması. Yuxarı = daha riskli. "
-        "İki alt-indeks: kredit keyfiyyəti və böyümə/maliyyələşmə."
+        "İki alt-indeks: kredit keyfiyyəti və böyümə/maliyyələşmə. Ümumi EWI 6 göstəricinin bərabər çəkili ortalamasıdır (4 kredit keyfiyyəti, 2 böyümə/maliyyələşmə), ona görə iki alt-indeksin sadə ortalaması deyil."
     )
     sub = ewi[["kredit_keyfiyyəti", "böyümə_maliyyələşmə", "ewi_B"]].copy()
     sub.columns = ["Kredit keyfiyyəti", "Böyümə / maliyyələşmə", "Ümumi EWI"]
