@@ -34,6 +34,7 @@ def _system_prompt():
         + "15. For report questions you may write up to 6 short sentences, overriding the length limit. Cover in this order: (a) total NPL ratio and its monthly and yearly direction; (b) the three segments, consumer, business and mortgage, saying which got worse and which got better by the signal field; (c) NPL amount and loan portfolio with the yearly change; (d) provision coverage written as a number followed by the word d?f? (never the letter x), with its direction. Use the exact numbers from monthly_snapshot only.\n"
         + "16. Never write the English words up, down, flat, better, worse or neutral. Translate each signal: worse = pisl??ib, better = yax??la??b, neutral or flat = sabit qal?b. Apply a signal only to the indicator it belongs to: say the NPL amount and the loan portfolio in separate clauses, because the NPL amount can be worse while the loan portfolio growth is neutral. Never put a signal in parentheses.\n"
         + "17. Each comparison in monthly_snapshot has an az field with the exact Azerbaijani wording of the change. Use that wording as given and never replace it with your own. Never describe a change as sabit qal\u0131b unless the az field says so. For the three segments mention both the monthly and the yearly comparison.\n"
+        + "18. For profitability, balance sheet structure, cost of risk and high-or-low questions call get_ratio. State the value in percent and name the formula in one short clause (for ROE: net profit of the last 12 months divided by end-of-month capital, a sector level approximation). For high-or-low questions use the history field: give the minimum, maximum with their months, say what share of months were lower or equal, and mention the history starts at the from month. Describe, do not advise. Do not add a concluding sentence that interprets the level (such as high enough, healthy, strong or concerning); stop after the numbers. Overdue loans (gecikmis kreditler) and non-performing loans (problemli kreditler) are different indicators: use overdue_share for overdue and npl_ratio for NPL, and never present one as the other. Copy every number exactly as the tool returns it and never round it further. For the all-time minimum or maximum of a derived ratio (roe, roa, loan_to_deposit, capital_to_assets, cost_of_risk, overdue_share) call get_ratio and read its history field; find_extreme works only for the base metrics.\n"
     )
 
 
@@ -74,7 +75,11 @@ def _build_tools(log):
         """Overview of the key credit risk indicators for one month ('YYYY-MM' or 'latest'): NPL ratios, NPL amount, loan portfolio, provision coverage and growth rates, each with its change versus the previous month and a year earlier, a direction (up/down/flat) and a signal (better/worse/neutral). Use it for summary, report or overview questions."""
         return rec("monthly_snapshot", {"month": month}, tools.monthly_snapshot(month))
 
-    return [list_metrics, get_metric, get_change, get_series, find_extreme, combine_metrics, monthly_snapshot]
+    def get_ratio(ratio: str, month: str) -> dict:
+        """A derived ratio for one month ('YYYY-MM' or 'latest'). ratio is one of: roe (return on equity), roa (return on assets), loan_to_deposit, capital_to_assets, cost_of_risk, overdue_share, npl_ratio. Returns the value, the change versus previous month and a year ago, and the historical min, max and the share of months lower or equal to the current value. Use it for profitability, balance sheet structure and is-it-high-or-low questions. Mapping: gecikmis (overdue) loans -> overdue_share, NOT npl_ratio; problemli (non-performing, NPL) loans -> npl_ratio; reytabillik -> roe or roa; risk xerci -> cost_of_risk. Also use it for the all-time minimum or maximum of these ratios (history field)."""
+        return rec("get_ratio", {"ratio": ratio, "month": month}, tools.get_ratio(ratio, month))
+
+    return [list_metrics, get_metric, get_change, get_series, find_extreme, combine_metrics, monthly_snapshot, get_ratio]
 
 
 TRANSIENT = ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded")

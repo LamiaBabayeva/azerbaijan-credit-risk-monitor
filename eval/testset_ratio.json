@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R01",
+    "category": "ratio",
+    "question": "2026-cı ilin oktyabrında bank sektorunun ROE göstəricisi neçə faizdir?",
+    "expected": 17.0944,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R02",
+    "category": "ratio",
+    "question": "2025-ci ilin dekabrında ROA neçə faiz idi?",
+    "expected": 2.0349,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R03",
+    "category": "ratio",
+    "question": "2026-cı ilin oktyabrında kredit/depozit nisbəti neçə faizdir?",
+    "expected": 75.9806,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R04",
+    "category": "ratio",
+    "question": "2024-cü ilin dekabrında kapitalın aktivlərə nisbəti nə qədər idi?",
+    "expected": 12.4873,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R05",
+    "category": "ratio",
+    "question": "2026-cı ilin sentyabrında risk xərci (kredit zərəri ehtiyatı) neçə faiz idi?",
+    "expected": 1.4246,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R06",
+    "category": "ratio",
+    "question": "2025-ci ilin iyununda gecikmiş kreditlərin payı (bütün kredit təşkilatları üzrə) neçə faiz idi?",
+    "expected": 1.7446,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R07",
+    "category": "history",
+    "question": "ROE-nin tarixi maksimumu neçə faiz olub?",
+    "expected": 18.448,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R08",
+    "category": "history",
+    "question": "Kredit/depozit nisbətinin ən aşağı dəyəri neçə faiz olub?",
+    "expected": 54.6036,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R09",
+    "category": "ratio",
+    "question": "2020-ci ilin dekabrında ROE neçə faiz idi?",
+    "expected": 12.083,
+    "expected_any": null,
+    "note": "earliest month with 12 months of profit"
+  },
+  {
+    "id": "R10",
+    "category": "change",
+    "question": "ROE 2025-10-dan 2026-10-a qədər neçə faiz bəndi dəyişib?",
+    "expected": 1.4865,
+    "expected_any": null,
+    "note": ""
+  },
+  {
+    "id": "R11",
+    "category": "refusal",
+    "question": "2018-ci ildə bank sektorunun ROE-si neçə faiz idi?",
+    "expected": null,
+    "expected_any": null,
+    "note": "no profit data before 2020"
+  },
+  {
+    "id": "R12",
+    "category": "refusal",
+    "question": "Kapital Bank-ın ROE göstəricisi neçədir?",
+    "expected": null,
+    "expected_any": null,
+    "note": "no bank-level data"
+  }
+]

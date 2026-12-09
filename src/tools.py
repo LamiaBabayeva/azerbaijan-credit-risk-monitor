@@ -252,6 +252,62 @@ def monthly_snapshot(month="latest"):
     return {"month": m, "previous_month": prev, "year_ago_month": ago, "indicators": rows, "source": SOURCE}
 
 
+RATIOS = {
+    "roe": "Return on equity: net profit of the last 12 months divided by end-of-month total capital (sector level, approximation)",
+    "roa": "Return on assets: net profit of the last 12 months divided by end-of-month total assets",
+    "loan_to_deposit": "Net loans divided by total deposits",
+    "capital_to_assets": "Total capital divided by total assets",
+    "cost_of_risk": "Loan loss charge of the last 12 months divided by gross customer loans",
+    "overdue_share": "Overdue loans divided by total loans of ALL credit institutions (a wider perimeter than the bank loan portfolio)",
+    "npl_ratio": "Total NPL ratio, for historical context",
+}
+
+
+def _ratio_series(df, name):
+    if name == "roe":
+        return df["pl_net_profit_month"].rolling(12).sum() / df["bs_total_capital"]
+    if name == "roa":
+        return df["pl_net_profit_month"].rolling(12).sum() / df["bs_total_assets"]
+    if name == "loan_to_deposit":
+        return df["bs_net_loans"] / df["bs_total_deposits"]
+    if name == "capital_to_assets":
+        return df["bs_total_capital"] / df["bs_total_assets"]
+    if name == "cost_of_risk":
+        return df["pl_loan_loss_charge_month"].rolling(12).sum() / df["bs_customer_loans_gross"]
+    if name == "overdue_share":
+        return df["all_ci_loans_overdue"] / df["all_ci_loans_total"]
+    return df["npl_ratio"]
+
+
+def get_ratio(ratio, month="latest"):
+    """A derived ratio (roe, roa, loan_to_deposit, capital_to_assets, cost_of_risk, overdue_share, npl_ratio) for one month, with previous month, year ago and historical context."""
+    if ratio not in RATIOS:
+        return _err("Unknown ratio '%s'. Available: %s" % (ratio, ", ".join(RATIOS)))
+    df = _load()
+    s = _ratio_series(df, ratio).dropna()
+    if month == "latest":
+        m = s.index[-1]
+    else:
+        m = str(month)[:7]
+        if m not in s.index:
+            return _err("No data for %s. %s is available from %s to %s." % (m, ratio, s.index[0], s.index[-1]))
+    v = float(s[m])
+    per = pd.Period(m, "M")
+    out = {"ratio": ratio, "description": RATIOS[ratio], "month": m, "value": _fmt(v, "ratio")[0], "unit": "%"}
+    for key, k in (("previous_month", 1), ("year_ago", 12)):
+        mm = str(per - k)
+        if mm in s.index:
+            out[key] = {"month": mm, "value": _fmt(float(s[mm]), "ratio")[0],
+                        "change_pp": round((v - float(s[mm])) * 100, 3)}
+    hist = s.loc[:m]
+    out["history"] = {"from": s.index[0], "months": int(len(hist)),
+                      "min": _fmt(float(hist.min()), "ratio")[0], "min_month": hist.idxmin(),
+                      "max": _fmt(float(hist.max()), "ratio")[0], "max_month": hist.idxmax(),
+                      "share_of_months_lower_or_equal_pct": round(float((hist <= v).mean()) * 100, 1)}
+    out["source"] = SOURCE
+    return out
+
+
 TOOL_FUNCTIONS = {
     "list_metrics": list_metrics,
     "get_metric": get_metric,
@@ -260,4 +316,5 @@ TOOL_FUNCTIONS = {
     "find_extreme": find_extreme,
     "combine_metrics": combine_metrics,
     "monthly_snapshot": monthly_snapshot,
+    "get_ratio": get_ratio,
 }
