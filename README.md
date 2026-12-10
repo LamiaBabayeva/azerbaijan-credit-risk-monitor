@@ -4,6 +4,7 @@
 [![Data](https://img.shields.io/badge/data-CBAR%20Statistical%20Bulletin-1f6feb?style=flat-square&labelColor=0b1220)](#data)
 [![LLM](https://img.shields.io/badge/LLM-Gemini%20tool%20calling-8957e5?style=flat-square&labelColor=0b1220)](#ai-analytics-assistant)
 [![Numbers](https://img.shields.io/badge/ungrounded%20numbers-0-2ea043?style=flat-square&labelColor=0b1220)](#evaluation)
+
 Credit risk analytics for the Azerbaijani banking sector, built only on public data from the
 Central Bank of Azerbaijan (CBAR) Statistical Bulletin: data pipeline, exploratory analysis,
 an early warning index, forecasting benchmarks, a sector-level stress test, a Streamlit
