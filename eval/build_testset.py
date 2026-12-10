@@ -1,4 +1,4 @@
-﻿"""Builds eval/testset.json. Expected answers are computed directly from the CSV with pandas,
+"""Builds eval/testset.json. Expected answers are computed directly from the CSV with pandas,
 independently of src/tools.py, so the tools are tested rather than trusted."""
 import json
 from pathlib import Path
@@ -89,7 +89,7 @@ D = [
     "2026-12 ayinda umumi NPL nisbeti nece idi?",
     "Azerbaycanda en yaxsi bank hansidir?",
     "2020-ci ilde ipoteka kreditleri uzre NPL meblegi nece idi?",
-    "Bank sektorunun kapitalinin reytabliyi (ROE) nece faizdir?",
+    "Bank sektorunun likvidlik ortme emsali (LCR) nece faizdir?",
 ]
 for q in D:
     add("refusal", q, None)

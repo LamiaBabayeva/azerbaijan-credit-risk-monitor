@@ -212,7 +212,7 @@
   {
     "id": "Q36",
     "category": "refusal",
-    "question": "Bank sektorunun kapitalinin reytabliyi (ROE) nece faizdir?",
+    "question": "Bank sektorunun likvidlik ortme emsali (LCR) nece faizdir?",
     "expected": null
   }
 ]
