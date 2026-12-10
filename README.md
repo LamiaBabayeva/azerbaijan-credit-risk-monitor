@@ -25,7 +25,10 @@ dashboard, and an Azerbaijani-language LLM analytics assistant with number verif
 | Early warning index | Verified monthly report | Ask AI (Azerbaijani) |
 |:-:|:-:|:-:|
 | <img src="docs/img/ewi.png" alt="EWI tab"> | <img src="docs/img/report.png" alt="Report tab"> | <img src="docs/img/ask-ai.png" alt="Ask AI tab"> |
-## Dashboard
+
+| NPL and portfolio | Forecast vs naive baseline | Stress test |
+|:-:|:-:|:-:|
+| <img src="docs/img/portfolio.png" alt="NPL and portfolio tab"> | <img src="docs/img/forecast.png" alt="Forecast tab"> | <img src="docs/img/stress.png" alt="Stress test tab"> |## Dashboard
 
 Run `streamlit run app/app.py`. Seven tabs:
 
