@@ -132,6 +132,27 @@ Each stage started from a measurement, not a guess. Dates are from the commit hi
 Full numbers and caveats: [docs/EVALUATION.md](docs/EVALUATION.md).
 ## Project structure
 
+```
+azerbaijan-credit-risk-monitor/
+|-- app/            Streamlit dashboard (app.py, charts, tabs, theme)
+|-- data/           processed CSV files (inputs and outputs of the notebooks)
+|   `-- raw/        CBAR bulletin (not tracked, see "Data")
+|-- notebooks/
+|   |-- 01_data_collection.ipynb   builds panel_v2.csv from the bulletin
+|   |-- 02_eda.ipynb               exploratory data analysis
+|   |-- 03_early_warning_index.ipynb
+|   |-- 04_forecasting.ipynb       naive, drift, ARIMA, Ridge (walk-forward)
+|   `-- 05_stress_test.ipynb       scenario grid and sensitivity
+|-- src/
+|   |-- build_dataset.py   builds monthly_panel.csv from the bulletin
+|   |-- tools.py           pandas tools used by the assistant
+|   |-- agent.py, llm.py   tool-calling loop and Gemini client
+|   `-- report.py          monthly report: facts, template, verify
+|-- eval/           question sets, runner, saved results
+|-- docs/           EVALUATION.md, screenshots
+|-- LICENSE
+`-- requirements.txt
+```
 ## How to run
 
 ```bash
@@ -144,6 +165,10 @@ streamlit run app/app.py
 The dashboard works without any API key. The Ask AI tab needs a Gemini key in a `.env` file
 in the project root (the file is git-ignored):
 
+```
+GEMINI_API_KEY=your_key_here
+LLM_MODEL=gemini-3.5-flash-lite
+```
 Free-tier quotas are small, so heavy evaluation runs can hit the daily limit.
 
 ```bash
