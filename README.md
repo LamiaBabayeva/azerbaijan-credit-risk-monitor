@@ -1,9 +1,9 @@
 # Azerbaijan Credit Risk Monitor
 
-[![Dashboard](https://img.shields.io/badge/dashboard-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white&labelColor=0b1220)](#dashboard)
-[![Data](https://img.shields.io/badge/data-CBAR%20Statistical%20Bulletin-1f6feb?style=flat-square&labelColor=0b1220)](#data)
-[![LLM](https://img.shields.io/badge/LLM-Gemini%20tool%20calling-8957e5?style=flat-square&labelColor=0b1220)](#ai-analytics-assistant)
-[![Numbers](https://img.shields.io/badge/ungrounded%20numbers-0-2ea043?style=flat-square&labelColor=0b1220)](#evaluation)
+[![Python](https://img.shields.io/badge/python-3.12-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=0b1220)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/dashboard-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white&labelColor=0b1220)](https://streamlit.io/)
+[![Gemini](https://img.shields.io/badge/LLM-Gemini%20API-8957e5?style=flat-square&labelColor=0b1220)](https://ai.google.dev/)
+[![License](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square&labelColor=0b1220)](LICENSE)
 
 Credit risk analytics for the Azerbaijani banking sector, built only on public data from the
 Central Bank of Azerbaijan (CBAR) Statistical Bulletin: data pipeline, exploratory analysis,
