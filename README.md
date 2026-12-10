@@ -38,7 +38,7 @@ Run `streamlit run app/app.py`. Seven tabs:
 | Overview | KPI cards with month-over-month change, NPL trend |
 | NPL and portfolio | NPL by segment, loan portfolio, provisions |
 | EWI | Early warning index and its two sub-indices |
-| Forecast | Walk-forward benchmark of naive, drift, ARIMA, Ridge, with a 10-90% interval |
+| Forecast | Walk-forward comparison of naive and Ridge models, 10-90% interval around the naive forecast (drift and ARIMA are in notebook 04) |
 | Stress test | NPL shock and LGD scenarios, capital shortfall sensitivity |
 | Report | Monthly credit risk report, every number verified against computed facts |
 | Ask AI | Questions in Azerbaijani answered through tool calling |
