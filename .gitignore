@@ -24,3 +24,5 @@ data/raw/
 
 # Personal documents
 *.pdf
+
+.streamlit/secrets.toml

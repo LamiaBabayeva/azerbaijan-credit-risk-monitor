@@ -11,6 +11,6 @@ matplotlib==3.8.4
 plotly==5.22.0
 streamlit==1.52.2
 
-# Notebooks
-notebook==7.0.8
-jupyter==1.0.0
+# AI assistant (Gemini)
+google-genai
+python-dotenv
