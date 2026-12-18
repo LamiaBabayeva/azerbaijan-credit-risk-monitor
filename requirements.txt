@@ -10,6 +10,7 @@ openpyxl==3.1.2
 matplotlib==3.8.4
 plotly==5.22.0
 streamlit==1.52.2
+pyarrow==16.1.0
 
 # AI assistant (Gemini)
 google-genai
