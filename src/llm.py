@@ -1,4 +1,4 @@
-﻿"""Single entry point to the LLM. To switch provider/model, change only this file or LLM_MODEL in .env."""
+"""Single entry point to the LLM. To switch provider/model, change only this file or LLM_MODEL in .env."""
 import os
 from dotenv import load_dotenv
 from google import genai
@@ -6,7 +6,7 @@ from google.genai import types
 
 load_dotenv()
 
-DEFAULT_MODEL = os.getenv("LLM_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
 _client = None
 
 
